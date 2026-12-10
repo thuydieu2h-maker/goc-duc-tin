@@ -100,6 +100,7 @@
   .tag{position:absolute;top:10px;font-size:11.5px;font-weight:600;border-radius:999px;padding:3px 9px}
   .tag.hot{left:10px;background:var(--do);color:#fff}
   .tag.shp{right:10px;background:rgba(255,255,255,.92);color:#EE4D2D}
+  .tag.win{background:var(--vang)}.tag.hot2{background:var(--do)}.giam{font-size:11.5px;font-weight:600;color:#fff;background:var(--do);border-radius:6px;padding:1px 5px;vertical-align:2px}
   .card .body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
   .card h3{margin:0;font-size:14.5px;line-height:1.4;font-weight:600;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.8em}
   .card .ds{margin:0;font-size:13px;color:var(--chu2);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
@@ -235,6 +236,7 @@
       <div><h2 id="allTitle">Tất cả sản phẩm</h2><p class="count-txt" id="allCount"></p></div>
       <div class="bar">
         <select id="sort" aria-label="Sắp xếp">
+          <option value="win">WIN 2027 trước</option>
           <option value="ban">Bán chạy nhất</option>
           <option value="sao">Đánh giá cao nhất</option>
           <option value="re">Giá thấp đến cao</option>
@@ -251,7 +253,7 @@
     <div class="why">
       <div><b>Chọn kỹ từng món</b><p>Chỉ giữ sản phẩm đánh giá 4–5 sao, nhiều lượt bán, hình ảnh rõ ràng.</p></div>
       <div><b>Mua thẳng trên Shopee</b><p>Bấm “Mua ngay” là tới trang sản phẩm. Thanh toán, giao hàng và đổi trả theo chính sách Shopee.</p></div>
-      <div><b>Dễ tìm theo nhu cầu</b><p>Chia theo nhóm: tượng, thánh giá, chuỗi, bàn thờ, sách kinh, quà các bí tích, đồ Giáng Sinh.</p></div>
+      <div><b>Dễ tìm theo nhu cầu</b><p>Chia theo nhóm: tượng Chúa và Đức Mẹ, tượng các Thánh, thánh giá, chuỗi Mân Côi, đèn thờ, nến và nhang, hang đá Giáng Sinh, bàn thờ.</p></div>
     </div>
   </section>
 </main>
@@ -287,6 +289,8 @@
     gift:'<rect x="3.5" y="8" width="17" height="4" rx="1" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5 12v9h14v-9M12 8v13M12 8C10.5 4 7 4 7 6s3 2 5 2zm0 0c1.5-4 5-4 5-2s-3 2-5 2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
     candle:'<rect x="8.5" y="10" width="7" height="11" rx="1" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3c1.6 1.8 1.6 3.6 0 5-1.6-1.4-1.6-3.2 0-5z" fill="currentColor"/><path d="M6 21h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
     dove:'<path d="M3 13c3 0 5-1 7-4l4-5c1 2 1 4 0 6l6-1-3 4c-2 3-5 5-9 5l-3 3v-4c-1-1-2-2-2-4z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>',
+    saint:'<circle cx="12" cy="6.5" r="2.6" fill="none" stroke="currentColor" stroke-width="1.7"/><ellipse cx="12" cy="4.2" rx="4.2" ry="1.3" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M7 21l1.6-8.5c.4-1.6 1.8-2.5 3.4-2.5s3 .9 3.4 2.5L17 21z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>',
+    lamp:'<path d="M12 2c1.8 2 1.8 4 0 5.5-1.8-1.5-1.8-3.5 0-5.5z" fill="currentColor"/><path d="M7 9h10l-1.5 7h-7zM9 16v3h6v-3M7 21h10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
     church:'<path d="M12 2v4M10.5 3.5h3M12 6l-5 5v10h10V11zM3 21h18M10 21v-4a2 2 0 0 1 4 0v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>'
   };
   const icon = (n, s = 26) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24">${ICON[n] || ICON.cross}</svg>`;
@@ -304,7 +308,7 @@
   $("#tenTrang").textContent = $("#ftTen").textContent = CH.tenTrang;
   $("#khauHieu").textContent = CH.khauHieu;
   $("#ftKh").textContent = `${CH.tenNguoiChon} tuyển chọn ${CH.khauHieu.toLowerCase()}.`;
-  $("#heroTxt").textContent = `${CH.tenNguoiChon} chọn sẵn những món đồ Công giáo bán chạy và được đánh giá tốt: tượng Chúa, Đức Mẹ, thánh giá, chuỗi Mân Côi, đồ bàn thờ, sách kinh, quà Rửa tội và hang đá Giáng Sinh. Bấm “Mua ngay” là tới thẳng Shopee, có Shopee lo giao hàng và đổi trả.`;
+  $("#heroTxt").textContent = `${CH.tenNguoiChon} chọn sẵn những món đồ Công giáo bán chạy và được đánh giá tốt: tượng Chúa, Đức Mẹ, thánh giá, chuỗi Mân Côi, tượng các Thánh, đèn và nến bàn thờ, đồ bàn thờ và hang đá Giáng Sinh. Bấm “Mua ngay” là tới thẳng Shopee, có Shopee lo giao hàng và đổi trả.`;
   $("#stSP").textContent = SP.length.toLocaleString("vi-VN");
   const dmCo = DM.filter(d => SP.some(p => p.nhom === d.ma));
   $("#stDM").textContent = dmCo.length;
@@ -328,10 +332,10 @@
     const d = tenDM[p.nhom];
     const anh = p.anh ? `<img src="${esc(p.anh)}" alt="${esc(p.ten)}" loading="lazy" referrerpolicy="no-referrer">` : `<div class="ph">${icon(d ? d.icon : "cross", 54)}</div>`;
     const link = p.link ? `href="${esc(p.link)}" target="_blank" rel="noopener nofollow sponsored"` : `href="#" aria-disabled="true"`;
-    return `<article class="card"><div class="thumb">${anh}${p.banChay ? '<span class="tag hot">Bán chạy</span>' : ""}<span class="tag shp">Shopee</span></div>
+    return `<article class="card"><div class="thumb">${anh}${p.win ? '<span class="tag hot win">WIN 2027</span>' : (p.hot ? '<span class="tag hot hot2">HOT</span>' : (p.banChay ? '<span class="tag hot">Bán chạy</span>' : ""))}<span class="tag shp">Shopee</span></div>
       <div class="body"><h3>${esc(p.ten)}</h3>${p.moTa ? `<p class="ds">${esc(p.moTa)}</p>` : ""}
         <div class="meta">${p.sao ? `<span class="star">★ ${esc(p.sao)}</span>` : ""}${p.daBan ? ` · Đã bán ${esc(p.daBan)}` : ""}</div>
-        <div class="prow"><span>Giá tham khảo</span><b class="pill">Từ ${esc(p.gia)}</b></div>
+        <div class="prow"><span>Giá tham khảo</span><b class="pill">${esc(p.gia)}${p.giam ? ` <small class="giam">-${p.giam}%</small>` : ""}</b></div>
         <div class="acts"><button class="btn btn-line" data-view="${p.i}">Xem trước</button>
           <a class="btn btn-main" ${link}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.5 12h11.5L21 7H6"/></svg> Mua ngay</a></div>
       </div></article>`;
@@ -342,17 +346,19 @@
   $("#cats").innerHTML = dmCo.map(d => `<button class="cat" data-nhom="${d.ma}"><span class="ic">${icon(d.icon)}</span><span class="tx"><b>${esc(d.ten)}</b><span>${SP.filter(p => p.nhom === d.ma).length} sản phẩm</span></span></button>`).join("");
 
   // Bán chạy: món đánh dấu banChay, thiếu thì lấy theo lượt bán
-  let hot = SP.filter(p => p.banChay).sort((a, b) => b._ban - a._ban);
+  const thuTu = Object.fromEntries(DM.map((d, i) => [d.ma, i]));
+  let hot = SP.filter(p => p.banChay).sort((a, b) => (thuTu[a.nhom] - thuTu[b.nhom]) || b._ban - a._ban);
+  hot = hot.filter((p, i) => hot.findIndex(x => x.nhom === p.nhom) === i).concat(hot.filter((p, i) => hot.findIndex(x => x.nhom === p.nhom) !== i));
   if (hot.length < 8) hot = hot.concat(SP.filter(p => !p.banChay).sort((a, b) => b._ban - a._ban)).slice(0, 8);
   $("#hotGrid").innerHTML = hot.slice(0, 12).map(card).join("");
 
   // Tất cả: lọc + sắp xếp + phân trang
   const TRANG = 24;
-  const st = { nhom: "", q: "", sort: "ban", n: TRANG };
+  const st = { nhom: "", q: "", sort: "win", n: TRANG };
   const veTatCa = () => {
     const q = bo(st.q.trim());
     let ds = SP.filter(p => (!st.nhom || p.nhom === st.nhom) && (!q || q.split(/\s+/).every(w => p._q.includes(w))));
-    const f = { ban: (a, b) => b._ban - a._ban, sao: (a, b) => b._sao - a._sao || b._ban - a._ban, re: (a, b) => a._gia - b._gia, dat: (a, b) => b._gia - a._gia }[st.sort];
+    const f = { win: (a, b) => (!!b.win - !!a.win) || (!!b.hot - !!a.hot) || b._ban - a._ban, ban: (a, b) => b._ban - a._ban, sao: (a, b) => b._sao - a._sao || b._ban - a._ban, re: (a, b) => a._gia - b._gia, dat: (a, b) => b._gia - a._gia }[st.sort];
     ds.sort(f);
     $("#allTitle").textContent = st.nhom ? tenDM[st.nhom].ten : (st.q ? "Kết quả tìm kiếm" : "Tất cả sản phẩm");
     $("#allCount").textContent = `${ds.length.toLocaleString("vi-VN")} sản phẩm${st.q ? ` cho “${st.q}”` : ""}`;

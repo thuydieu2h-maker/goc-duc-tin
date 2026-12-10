@@ -22,7 +22,7 @@
 */
 
 const CAU_HINH = {
-  tenTrang: "Góc Đức Tin",
+  tenTrang: "Góc Con Chúa",
   khauHieu: "Đồ Công giáo chọn lọc từ Shopee",
   tenNguoiChon: "Thủy",
   // Thanh đếm ngược trên cùng. Đặt ngay = "" để ẩn.

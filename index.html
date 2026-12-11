@@ -375,9 +375,10 @@
 
   // Bán chạy: món đánh dấu banChay, thiếu thì lấy theo lượt bán
   const thuTu = Object.fromEntries(DM.map((d, i) => [d.ma, i]));
-  let hot = SP.filter(p => p.banChay).sort((a, b) => (thuTu[a.nhom] - thuTu[b.nhom]) || b._ban - a._ban);
-  hot = hot.filter((p, i) => hot.findIndex(x => x.nhom === p.nhom) === i).concat(hot.filter((p, i) => hot.findIndex(x => x.nhom === p.nhom) !== i));
-  if (hot.length < 8) hot = hot.concat(SP.filter(p => !p.banChay).sort((a, b) => b._ban - a._ban)).slice(0, 8);
+  // Mặt tiền: mỗi nhóm lấy món bán chạy nhất, bỏ món kiểu trang sức thời trang (nhẫn, "cá tính"...)
+  const khongLenDau = /thời trang|nhẫn|cá tính|retro|unisex|punk/i;
+  const tot = DM.map(d => SP.filter(p => p.nhom === d.ma && !khongLenDau.test(p.ten)).sort((a, b) => (!!b.win - !!a.win) || b._ban - a._ban));
+  let hot = [0, 1].flatMap(k => tot.map(ds => ds[k]).filter(Boolean));
   $("#hotGrid").innerHTML = hot.slice(0, 12).map(card).join("");
 
   // Tất cả: lọc + sắp xếp + phân trang

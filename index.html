@@ -193,6 +193,11 @@
     .pv .thumb{max-height:320px;aspect-ratio:auto;height:300px}
   }
   @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+  /* Zalo */
+  #ftZalo a{color:inherit;font-weight:700}
+  .zfab{position:fixed;left:16px;bottom:16px;z-index:21;display:flex;align-items:center;gap:8px;background:#0068FF;color:#fff;text-decoration:none;border-radius:999px;padding:8px 14px 8px 8px;box-shadow:0 6px 20px rgba(0,104,255,.35);font-size:13.5px;font-weight:600}
+  .zfab b{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#fff;color:#0068FF;font-size:11px;font-weight:800}
+  @media (max-width:760px){.zfab span{display:none}.zfab{padding:6px}}
 </style>
 </head>
 <body>
@@ -293,9 +298,12 @@
   <div class="wrap">
     <strong id="ftTen"></strong>
     <p id="ftKh"></p>
+    <p id="ftZalo" hidden></p>
     <p>Trang tham gia chương trình Tiếp thị liên kết Shopee: khi bạn mua qua liên kết trên trang, người giới thiệu có thể nhận hoa hồng, giá bạn trả không đổi. Tên, hình ảnh sản phẩm thuộc về shop bán. Giá và tình trạng hàng theo Shopee tại thời điểm bạn mua.</p>
   </div>
 </footer>
+
+<a class="zfab" id="zFab" target="_blank" rel="noopener" hidden aria-label="Nhắn Zalo"><b>Zalo</b><span></span></a>
 
 <button class="totop" id="toTop" aria-label="Lên đầu trang"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m6 15 6-6 6 6"/></svg></button>
 
@@ -339,6 +347,17 @@
   $("#tenTrang").textContent = $("#ftTen").textContent = CH.tenTrang;
   $("#khauHieu").textContent = CH.khauHieu;
   $("#ftKh").textContent = `${CH.tenNguoiChon} tuyển chọn ${CH.khauHieu.toLowerCase()}.`;
+  // Zalo
+  const ZL = CH.zalo || {};
+  if (ZL.so) {
+    const so = ZL.so.replace(/\D/g, "");
+    const soDep = so.replace(/^(\d{4})(\d{3})(\d+)$/, "$1 $2 $3");
+    const soLink = "https://zalo.me/" + so;
+    const ft = $("#ftZalo"); ft.hidden = false;
+    ft.innerHTML = `Cần tư vấn chọn món? Nhắn Zalo ${CH.tenNguoiChon}: <a href="${soLink}" target="_blank" rel="noopener">${soDep}</a>`;
+    const fab = $("#zFab"); fab.hidden = false; fab.href = soLink;
+    fab.querySelector("span").textContent = "Nhắn Zalo " + soDep;
+  }
   $("#heroTxt").textContent = `${CH.tenNguoiChon} chọn sẵn những món đồ Công giáo bán chạy và được đánh giá tốt: tượng Chúa, Đức Mẹ, thánh giá, chuỗi Mân Côi, tượng các Thánh, đèn và nến bàn thờ, đồ bàn thờ và hang đá Giáng Sinh. Bấm “Mua ngay” là tới thẳng Shopee, có Shopee lo giao hàng và đổi trả.`;
   $("#stSP").textContent = SP.length.toLocaleString("vi-VN");
   const dmCo = DM.filter(d => SP.some(p => p.nhom === d.ma));

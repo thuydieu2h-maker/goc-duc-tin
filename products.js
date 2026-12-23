@@ -28,6 +28,8 @@ const CAU_HINH = {
   // Thanh đếm ngược trên cùng. Đặt ngay = "" để ẩn.
   demNguoc: { ten: "Lễ Giáng Sinh 2026", ngay: "2026-12-24T18:00:00+07:00", loiNhac: "Đặt sớm để kịp nhận trước lễ" },
   ngayCapNhat: "10/12/2026",
+  // Zalo liên hệ: số điện thoại Zalo (để trống "" thì ẩn nút Zalo)
+  zalo: { so: "0902027172" },
 };
 
 const DANH_MUC = [
